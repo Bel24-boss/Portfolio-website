@@ -8,13 +8,13 @@ const SOCIAL_LINKS = [
     name: 'Email', icon: 'fas fa-envelope', val: 'believezhou200@gmail.com', class: 'email', url: 'mailto:believezhou200@gmail.com', available: true,
   },
   {
-    name: 'Instagram', icon: 'fab fa-instagram', val: 'Profile pending', class: 'ig', url: '', available: false,
+    name: 'Instagram', icon: 'fab fa-instagram', val: 'believe_zhou01', class: 'ig', url: 'https://instagram.com/believe_zhou01', available: true,
   },
   {
-    name: 'Facebook', icon: 'fab fa-facebook-f', val: 'Profile pending', class: 'fb', url: '', available: false,
+    name: 'Facebook', icon: 'fab fa-facebook-f', val: 'Believe Zhou', class: 'fb', url: 'https://www.facebook.com/believe.zhou.497378', available: true,
   },
   {
-    name: 'TikTok', icon: 'fab fa-tiktok', val: 'Profile pending', class: 'tt', url: '', available: false,
+    name: 'TikTok', icon: 'fab fa-tiktok', val: '@beltechcypherx9', class: 'tt', url: 'https://www.tiktok.com/@beltechcypherx9?_r=1&_t=ZS-94ySUjG2YiK', available: true,
   },
   {
     name: 'GitHub', icon: 'fab fa-github', val: 'Bel24-boss', class: 'gh', url: 'https://github.com/Bel24-boss', available: true,
