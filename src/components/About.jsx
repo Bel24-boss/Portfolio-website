@@ -108,11 +108,14 @@ function About() {
             </h2>
             <div className="section-rule" />
             <p className="lead-text mb-4" style={{ fontSize: '1.15rem', color: 'var(--text)', opacity: 0.9 }}>
-              I am a proactive Software Engineering student at Midlands State University with a
-              profound interest in
+              As a Software Engineer, I thrive on turning complex problems into clean, efficient,
+              and scalable solutions. Excellence in execution defines my approach. I have profound
+              interest in
+              {' '}
               <strong>Robotics, AI, and Cybersecurity.</strong>
-              My journey is defined by a relentless drive to bridge the gap between abstract
-              problems and elegant, scalable solutions.
+              {' '}
+              I turn complexity into clarity, building solutions that are not just functional, but
+              architecturally sound and future-ready.
             </p>
 
             <div className="about-actions">
