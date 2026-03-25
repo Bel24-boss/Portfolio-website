@@ -115,22 +115,16 @@ function About() {
               problems and elegant, scalable solutions.
             </p>
 
-            <div
-              className="about-actions"
-              style={{
-                display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '1.25rem',
-              }}
-            >
+            <div className="about-actions">
               <a
                 href="/assets/cv/Bel_Resume.pdf"
                 download="Bel_Resume.pdf"
                 className="btn-indigo"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
               >
                 <i className="fas fa-file-download" />
                 Download CV
               </a>
-              <span style={{ alignSelf: 'center', color: 'var(--muted)', fontSize: '0.95rem' }}>
+              <span className="about-actions-note">
                 Click to download my CV.
               </span>
             </div>

@@ -5,6 +5,9 @@ import {
 
 function InteractiveRobot() {
   const [isHovered, setIsHovered] = useState(false);
+  const [viewportWidth, setViewportWidth] = useState(() => (
+    typeof window !== 'undefined' ? window.innerWidth : 1440
+  ));
   const containerRef = useRef(null);
 
   // Mouse tracking for "look at" behavior
@@ -15,10 +18,21 @@ function InteractiveRobot() {
   const springConfig = { damping: 30, stiffness: 200 };
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
+  const isTablet = viewportWidth <= 1024;
+  const isPhone = viewportWidth <= 640;
+  const responsiveValue = (phoneValue, tabletValue, desktopValue) => {
+    if (isPhone) return phoneValue;
+    if (isTablet) return tabletValue;
+    return desktopValue;
+  };
+  const tiltRange = responsiveValue(8, 10, 15);
+  const pupilTravel = responsiveValue(5, 6, 8);
 
   // 3D Tilt transforms
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], [15, -15]);
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-15, 15]);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [tiltRange, -tiltRange]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-tiltRange, tiltRange]);
+  const pupilX = useTransform(smoothX, [-0.5, 0.5], [-pupilTravel, pupilTravel]);
+  const pupilY = useTransform(smoothY, [-0.5, 0.5], [-pupilTravel, pupilTravel]);
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -34,6 +48,23 @@ function InteractiveRobot() {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [mouseX, mouseY]);
 
+  useEffect(() => {
+    const handleResize = () => setViewportWidth(window.innerWidth);
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const robotSize = responsiveValue(108, 136, 180);
+  const robotInset = responsiveValue(12, 18, 30);
+  const shellInset = responsiveValue(14, 16, 20);
+  const glowSize = responsiveValue(38, 48, 60);
+  const eyeSize = responsiveValue(52, 62, 80);
+  const pupilSize = responsiveValue(26, 32, 40);
+  const irisSize = responsiveValue(10, 11, 12);
+  const dataNodeSize = responsiveValue(5, 6, 6);
+  const hudOffset = robotSize + 10;
+
   return (
     <div
       ref={containerRef}
@@ -42,8 +73,8 @@ function InteractiveRobot() {
       onMouseLeave={() => setIsHovered(false)}
       style={{
         position: 'fixed',
-        bottom: '30px',
-        right: '30px',
+        bottom: `${robotInset}px`,
+        right: `${robotInset}px`,
         zIndex: 9999,
         cursor: 'grab',
         perspective: '1200px',
@@ -52,15 +83,15 @@ function InteractiveRobot() {
     >
       <motion.div
         style={{
-          width: '180px',
-          height: '180px',
+          width: `${robotSize}px`,
+          height: `${robotSize}px`,
           rotateX,
           rotateY,
           transformStyle: 'preserve-3d',
           position: 'relative',
         }}
         animate={{
-          y: [0, -15, 0],
+          y: [0, isPhone ? -8 : -15, 0],
         }}
         transition={{
           y: { duration: 4, repeat: Infinity, ease: 'easeInOut' },
@@ -69,7 +100,7 @@ function InteractiveRobot() {
         {/* Holographic Sphere / Glass Body */}
         <div style={{
           position: 'absolute',
-          inset: '20px',
+          inset: `${shellInset}px`,
           background: 'rgba(91, 91, 255, 0.05)',
           backdropFilter: 'blur(8px)',
           WebkitBackdropFilter: 'blur(8px)',
@@ -91,8 +122,8 @@ function InteractiveRobot() {
             }}
             transition={{ duration: 2, repeat: Infinity }}
             style={{
-              width: '60px',
-              height: '60px',
+              width: `${glowSize}px`,
+              height: `${glowSize}px`,
               background: 'radial-gradient(circle, #00e5cc 0%, transparent 70%)',
               borderRadius: '50%',
               position: 'absolute',
@@ -102,8 +133,8 @@ function InteractiveRobot() {
 
           {/* Central AI Eye */}
           <div style={{
-            width: '80px',
-            height: '80px',
+            width: `${eyeSize}px`,
+            height: `${eyeSize}px`,
             background: 'rgba(11, 14, 26, 0.8)',
             borderRadius: '50%',
             border: '2px solid rgba(91, 91, 255, 0.4)',
@@ -117,21 +148,21 @@ function InteractiveRobot() {
             {/* Pupil Container */}
             <motion.div
               style={{
-                width: '40px',
-                height: '40px',
+                width: `${pupilSize}px`,
+                height: `${pupilSize}px`,
                 background: '#000',
                 borderRadius: '50%',
                 border: '1px solid rgba(0, 229, 204, 0.3)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                x: useTransform(smoothX, [-0.5, 0.5], [-8, 8]),
-                y: useTransform(smoothY, [-0.5, 0.5], [-8, 8]),
+                x: pupilX,
+                y: pupilY,
               }}
             >
               <div style={{
-                width: '12px',
-                height: '12px',
+                width: `${irisSize}px`,
+                height: `${irisSize}px`,
                 background: '#00e5cc',
                 borderRadius: '50%',
                 boxShadow: '0 0 15px #00e5cc',
@@ -164,7 +195,7 @@ function InteractiveRobot() {
             transition={{ duration: 8 + ring * 2, repeat: Infinity, ease: 'linear' }}
             style={{
               position: 'absolute',
-              inset: `${10 - ring * 5}px`,
+              inset: `${Math.max(2, 10 - (ring * (isPhone ? 3 : 5)))}px`,
               border: `1px solid rgba(91, 91, 255, ${0.4 / ring})`,
               borderRadius: '50%',
               borderTopColor: '#ffb347',
@@ -180,7 +211,7 @@ function InteractiveRobot() {
           transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
           style={{
             position: 'absolute',
-            inset: '-10px',
+            inset: isPhone ? '-4px' : '-10px',
             pointerEvents: 'none',
           }}
         >
@@ -188,8 +219,8 @@ function InteractiveRobot() {
             position: 'absolute',
             top: '0',
             left: '50%',
-            width: '6px',
-            height: '6px',
+            width: `${dataNodeSize}px`,
+            height: `${dataNodeSize}px`,
             background: '#ff4d6d',
             borderRadius: '50%',
             boxShadow: '0 0 8px #ff4d6d',
@@ -199,41 +230,43 @@ function InteractiveRobot() {
       </motion.div>
 
       {/* HUD Info / Status */}
-      <motion.div
-        initial={{ opacity: 0, x: 20 }}
-        animate={{
-          opacity: isHovered ? 0.9 : 0,
-          x: isHovered ? 0 : 20,
-        }}
-        style={{
-          position: 'absolute',
-          top: '20px',
-          right: '190px',
-          background: 'rgba(11, 14, 26, 0.85)',
-          backdropFilter: 'blur(4px)',
-          color: '#00e5cc',
-          padding: '12px 20px',
-          borderRadius: '12px 12px 0 12px',
-          fontSize: '0.75rem',
-          border: '1px solid rgba(0, 229, 204, 0.3)',
-          boxShadow: '0 10px 30px rgba(0,0,0,0.4)',
-          fontFamily: 'var(--font-mono)',
-          minWidth: '160px',
-        }}
-      >
-        <div style={{ borderBottom: '1px solid rgba(0,225,204,0.2)', paddingBottom: '5px', marginBottom: '5px' }}>
-          SYSTEM STATUS:
-          {' '}
-          <span style={{ color: '#fff' }}>ACTIVE</span>
-        </div>
-        <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.65rem' }}>
-          &gt; PROXIMITY SENSOR ON
-          <br />
-          &gt; NEURAL LINK SYNCED
-          <br />
-          &gt; GREETING SEQUENCE READY
-        </div>
-      </motion.div>
+      {!isTablet && (
+        <motion.div
+          initial={{ opacity: 0, x: 20 }}
+          animate={{
+            opacity: isHovered ? 0.9 : 0,
+            x: isHovered ? 0 : 20,
+          }}
+          style={{
+            position: 'absolute',
+            top: '20px',
+            right: `${hudOffset}px`,
+            background: 'rgba(11, 14, 26, 0.85)',
+            backdropFilter: 'blur(4px)',
+            color: '#00e5cc',
+            padding: '12px 20px',
+            borderRadius: '12px 12px 0 12px',
+            fontSize: '0.75rem',
+            border: '1px solid rgba(0, 229, 204, 0.3)',
+            boxShadow: '0 10px 30px rgba(0,0,0,0.4)',
+            fontFamily: 'var(--font-mono)',
+            minWidth: '160px',
+          }}
+        >
+          <div style={{ borderBottom: '1px solid rgba(0,225,204,0.2)', paddingBottom: '5px', marginBottom: '5px' }}>
+            SYSTEM STATUS:
+            {' '}
+            <span style={{ color: '#fff' }}>ACTIVE</span>
+          </div>
+          <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.65rem' }}>
+            &gt; PROXIMITY SENSOR ON
+            <br />
+            &gt; NEURAL LINK SYNCED
+            <br />
+            &gt; GREETING SEQUENCE READY
+          </div>
+        </motion.div>
+      )}
     </div>
   );
 }
