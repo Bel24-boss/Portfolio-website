@@ -14,6 +14,7 @@ function CertificateIcon({ icon }) {
       alt={icon.alt}
       loading="lazy"
       decoding="async"
+      style={icon.style || {}}
       onError={() => setImageFailed(true)}
     />
   );
@@ -23,6 +24,7 @@ CertificateIcon.propTypes = {
   icon: PropTypes.shape({
     src: PropTypes.string.isRequired,
     alt: PropTypes.string.isRequired,
+    style: PropTypes.object,
   }),
 };
 
@@ -42,6 +44,22 @@ const CERTIFICATIONS = [
     },
     tags: ['Python', 'Programming', 'Software Development'],
     file: '/assets/certifications/Diploma in Python Programming.pdf',
+  },
+  {
+    title: 'Oracle Cloud Infrastructure 2024 AI Foundations Associate',
+    issuer: 'Oracle',
+    year: '2024',
+    description: 'Expertise in Oracle Cloud AI concepts, Oracle Cloud Infrastructure, and AI Foundation principles.',
+    icon: {
+      src: '/assets/images/oracle_logo.svg',
+      alt: 'Oracle',
+      style: { transform: 'scale(1.8)' },
+    },
+    tags: ['AI', 'Cloud', 'Oracle'],
+    files: [
+      { label: 'CIAIF25', url: '/assets/certifications/Oracle CIAIF25.pdf' },
+      { label: 'ORACLE', url: '/assets/certifications/ORACLE.pdf' },
+    ],
   },
   {
     title: 'Advanced Diploma in Database Systems',
@@ -97,7 +115,7 @@ function Certifications() {
                   <div className="cert-meta">
                     {cert.issuer}
                     {' '}
-                    •
+                    &middot;
                     {' '}
                     {cert.year}
                   </div>
@@ -110,13 +128,32 @@ function Certifications() {
                   <span key={tag} className="cert-tag">{tag}</span>
                 ))}
               </div>
-              <div className="cert-actions">
-                <a href={cert.file} target="_blank" rel="noopener noreferrer">
-                  View PDF
-                </a>
-                <a href={cert.file} download>
-                  Download
-                </a>
+              <div className="cert-actions" style={cert.files ? { display: 'flex', flexWrap: 'wrap', gap: '8px' } : undefined}>
+                {cert.files ? (
+                  cert.files.map((f) => (
+                    <React.Fragment key={f.label}>
+                      <a href={f.url} target="_blank" rel="noopener noreferrer">
+                        View
+                        {' '}
+                        {f.label}
+                      </a>
+                      <a href={f.url} download>
+                        Download
+                        {' '}
+                        {f.label}
+                      </a>
+                    </React.Fragment>
+                  ))
+                ) : (
+                  <>
+                    <a href={cert.file} target="_blank" rel="noopener noreferrer">
+                      View PDF
+                    </a>
+                    <a href={cert.file} download>
+                      Download
+                    </a>
+                  </>
+                )}
               </div>
             </article>
           ))}

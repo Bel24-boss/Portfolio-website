@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="spaceCore" cx="52%" cy="48%" r="74%">
+      <stop offset="0%" stop-color="#0b1a35" />
+      <stop offset="48%" stop-color="#061226" />
+      <stop offset="100%" stop-color="#01050f" />
+    </radialGradient>
+
+    <linearGradient id="nebulaBand" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f3f8a" stop-opacity="0" />
+      <stop offset="24%" stop-color="#2f7ae8" stop-opacity="0.45" />
+      <stop offset="54%" stop-color="#8ec9ff" stop-opacity="0.7" />
+      <stop offset="80%" stop-color="#2e77df" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#0f3f8a" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="planetSurface" cx="35%" cy="24%" r="78%">
+      <stop offset="0%" stop-color="#9fd1ff" />
+      <stop offset="24%" stop-color="#5b99e3" />
+      <stop offset="46%" stop-color="#1f4f94" />
+      <stop offset="78%" stop-color="#0a1831" />
+      <stop offset="100%" stop-color="#050c1b" />
+    </radialGradient>
+
+    <radialGradient id="planetShadow" cx="78%" cy="58%" r="82%">
+      <stop offset="0%" stop-color="#020409" stop-opacity="0.25" />
+      <stop offset="52%" stop-color="#010307" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#010205" stop-opacity="0.96" />
+    </radialGradient>
+
+    <radialGradient id="rimLight" cx="36%" cy="22%" r="94%">
+      <stop offset="0%" stop-color="#9fd8ff" stop-opacity="0" />
+      <stop offset="72%" stop-color="#8ac8ff" stop-opacity="0" />
+      <stop offset="92%" stop-color="#8ecbff" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#88b7ff" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="moonSurface" cx="32%" cy="28%" r="80%">
+      <stop offset="0%" stop-color="#8bb6ff" />
+      <stop offset="50%" stop-color="#32578f" />
+      <stop offset="100%" stop-color="#0d1e3d" />
+    </radialGradient>
+
+    <filter id="softBlur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+
+    <filter id="nebulaGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blurred" />
+      <feMerge>
+        <feMergeNode in="blurred" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#spaceCore)" />
+
+  <g opacity="0.88">
+    <circle cx="64" cy="98" r="1.2" fill="#d8ebff" />
+    <circle cx="140" cy="182" r="1.1" fill="#b7d8ff" />
+    <circle cx="186" cy="56" r="1.5" fill="#e7f3ff" />
+    <circle cx="248" cy="300" r="1.1" fill="#9ec4ff" />
+    <circle cx="326" cy="210" r="1.4" fill="#c7ddff" />
+    <circle cx="388" cy="92" r="1.1" fill="#e2efff" />
+    <circle cx="452" cy="244" r="1.8" fill="#b9d7ff" />
+    <circle cx="522" cy="132" r="1.2" fill="#d2e6ff" />
+    <circle cx="610" cy="84" r="1.4" fill="#e6f2ff" />
+    <circle cx="680" cy="272" r="1.3" fill="#bad9ff" />
+    <circle cx="742" cy="164" r="1.1" fill="#d9eaff" />
+    <circle cx="816" cy="58" r="1.5" fill="#f0f7ff" />
+    <circle cx="880" cy="216" r="1.2" fill="#c0dcff" />
+    <circle cx="948" cy="108" r="1.7" fill="#d7e9ff" />
+    <circle cx="1026" cy="252" r="1.2" fill="#bedbff" />
+    <circle cx="1088" cy="78" r="1.4" fill="#e8f4ff" />
+    <circle cx="1152" cy="212" r="1.2" fill="#ccdefa" />
+    <circle cx="1220" cy="116" r="1.5" fill="#dff0ff" />
+    <circle cx="1288" cy="74" r="1.8" fill="#f5f9ff" />
+    <circle cx="1342" cy="266" r="1.1" fill="#c5dcff" />
+    <circle cx="1418" cy="152" r="1.3" fill="#d4e7ff" />
+    <circle cx="1496" cy="92" r="1.5" fill="#ebf5ff" />
+    <circle cx="1564" cy="248" r="1.2" fill="#bbd8ff" />
+    <circle cx="1622" cy="138" r="1.6" fill="#d6e9ff" />
+    <circle cx="1680" cy="88" r="1.3" fill="#e2f0ff" />
+    <circle cx="1744" cy="214" r="1.7" fill="#cee3ff" />
+    <circle cx="1812" cy="112" r="1.2" fill="#f2f8ff" />
+    <circle cx="1840" cy="258" r="1.3" fill="#c2ddff" />
+    <circle cx="92" cy="446" r="1.3" fill="#cbe2ff" />
+    <circle cx="162" cy="534" r="1.1" fill="#9fc7ff" />
+    <circle cx="230" cy="412" r="1.6" fill="#d8ebff" />
+    <circle cx="306" cy="608" r="1.4" fill="#dff0ff" />
+    <circle cx="390" cy="506" r="1.1" fill="#bbd9ff" />
+    <circle cx="460" cy="688" r="1.3" fill="#cfe4ff" />
+    <circle cx="550" cy="566" r="1.9" fill="#eaf4ff" />
+    <circle cx="632" cy="676" r="1.2" fill="#c0ddff" />
+    <circle cx="712" cy="522" r="1.5" fill="#d5e9ff" />
+    <circle cx="804" cy="638" r="1.2" fill="#bdd9ff" />
+    <circle cx="886" cy="560" r="1.5" fill="#e3f1ff" />
+    <circle cx="970" cy="702" r="1.3" fill="#c3ddff" />
+    <circle cx="1060" cy="584" r="1.4" fill="#d7e9ff" />
+    <circle cx="1132" cy="662" r="1.2" fill="#bfdcff" />
+    <circle cx="1210" cy="520" r="1.4" fill="#eaf5ff" />
+    <circle cx="1302" cy="700" r="1.1" fill="#b7d5ff" />
+    <circle cx="1388" cy="574" r="1.5" fill="#dcecff" />
+    <circle cx="1460" cy="684" r="1.1" fill="#c4e0ff" />
+    <circle cx="1548" cy="554" r="1.7" fill="#e5f3ff" />
+    <circle cx="1636" cy="642" r="1.2" fill="#c1dcff" />
+    <circle cx="1720" cy="522" r="1.3" fill="#d1e5ff" />
+    <circle cx="1800" cy="640" r="1.1" fill="#bdd9ff" />
+    <circle cx="1866" cy="560" r="1.5" fill="#e8f4ff" />
+  </g>
+
+  <path
+    d="M -220 824 C 186 638 498 760 814 642 C 1084 544 1348 480 1670 548 C 1880 592 2050 656 2120 610 L 2120 724 C 1898 766 1612 768 1360 728 C 1114 688 924 726 706 790 C 490 850 220 882 -220 922 Z"
+    fill="url(#nebulaBand)"
+    filter="url(#nebulaGlow)"
+    opacity="0.9"
+  />
+
+  <circle cx="1282" cy="622" r="286" fill="url(#planetSurface)" />
+  <circle cx="1282" cy="622" r="286" fill="url(#planetShadow)" />
+  <circle cx="1282" cy="622" r="292" fill="url(#rimLight)" filter="url(#softBlur)" />
+
+  <ellipse cx="1282" cy="906" rx="224" ry="34" fill="#173766" opacity="0.25" filter="url(#softBlur)" />
+
+  <circle cx="324" cy="634" r="54" fill="url(#moonSurface)" opacity="0.72" />
+  <circle cx="324" cy="634" r="57" fill="url(#rimLight)" opacity="0.45" />
+</svg>

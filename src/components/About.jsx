@@ -1,60 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import PropTypes from 'prop-types';
-
-const PASSIONS = [
-  {
-    title: 'AI and ML Developer',
-    description: 'Building systems that learn, predict, and reason',
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=120&q=80',
-    alt: 'AI',
-    fallbackIcon: 'fas fa-brain',
-  },
-  {
-    title: 'Cloud Computing',
-    description: 'Scalable, resilient infrastructure at global scale',
-    image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=120&q=80',
-    alt: 'Cloud',
-    fallbackIcon: 'fas fa-cloud',
-  },
-  {
-    title: 'Blockchain',
-    description: 'Decentralized trust and transparent systems',
-    image: 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=120&q=80',
-    alt: 'Blockchain',
-    fallbackIcon: 'fas fa-link',
-  },
-  {
-    title: 'Robotics and Automation Enthusiast',
-    description: 'Systems that work intelligently without intervention',
-    image: 'https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=120&q=80',
-    alt: 'Robotics',
-    fallbackIcon: 'fas fa-robot',
-  },
-];
-
-function PassionIcon({ image, alt, fallbackIcon }) {
-  const [imageFailed, setImageFailed] = useState(false);
-
-  if (!image || imageFailed) {
-    return <i className={fallbackIcon} aria-hidden="true" />;
-  }
-
-  return (
-    <img
-      src={image}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      onError={() => setImageFailed(true)}
-    />
-  );
-}
-
-PassionIcon.propTypes = {
-  image: PropTypes.string.isRequired,
-  alt: PropTypes.string.isRequired,
-  fallbackIcon: PropTypes.string.isRequired,
-};
+import React, { useEffect } from 'react';
+import resumeUrl from '../../assets/cv/Believe_Resume.pdf';
 
 function About() {
   useEffect(() => {
@@ -107,12 +52,12 @@ function About() {
               THE CODE
             </h2>
             <div className="section-rule" />
-            <p className="lead-text mb-4" style={{ fontSize: '1.15rem', color: 'var(--text)', opacity: 0.9 }}>
-              As a Software Engineer, I thrive on turning complex problems into clean, efficient,
-              and scalable solutions. Excellence in execution defines my approach. I have profound
-              interest in
+            <p className="lead-text mb-4">
+              As a software engineer, I thrive on turning complex problems into clean, efficient,
+              and scalable solutions. Excellence in execution defines my approach. I have a
+              profound interest in
               {' '}
-              <strong>Robotics, AI, and Cybersecurity.</strong>
+              <strong>robotics, AI, and cybersecurity.</strong>
               {' '}
               I turn complexity into clarity, building solutions that are not just functional, but
               architecturally sound and future-ready.
@@ -120,16 +65,14 @@ function About() {
 
             <div className="about-actions">
               <a
-                href="/assets/cv/Bel_Resume.pdf"
-                download="Bel_Resume.pdf"
+                href={resumeUrl}
+                download="Believe_Resume.pdf"
                 className="btn-indigo"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
               >
                 <i className="fas fa-file-download" />
                 Download CV
               </a>
-              <span className="about-actions-note">
-                Click to download my CV.
-              </span>
             </div>
 
             <div className="about-counters">
@@ -155,21 +98,21 @@ function About() {
                 onClick={() => toggleExpand('moreAbout')}
               >
                 <i className="fas fa-user-circle" />
-                More About Me — Philosophy & Drive
+                More About Me - Philosophy and Drive
                 <i className="fas fa-chevron-down trigger-icon" />
               </button>
               <div className="expand-content" id="moreAbout">
                 <p>
-                  My passion isn&apos;t just technical — it&apos;s deeply human. I believe
-                  technology should be intuitive, accessible, and solve real problems that real
-                  people face every day.
+                  My passion is not just technical; it is deeply human. I believe technology
+                  should be intuitive, accessible, and built to solve real problems people face
+                  every day.
                 </p>
                 <blockquote>
                   &quot;Every line of code is an opportunity to close the distance between a
                   problem and a solution.&quot;
                 </blockquote>
                 <p>
-                  I am intensely curious about the emerging frontiers of AI and Robotics, building
+                  I am intensely curious about the emerging frontiers of AI and robotics, building
                   projects that apply these concepts to local contexts.
                 </p>
               </div>
@@ -181,25 +124,40 @@ function About() {
             <h3
               className="mb-4"
               style={{
-                fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: '1.1rem', color: 'var(--text)',
+                fontFamily: 'var(--font-display)', fontWeight: 650, fontSize: '1.1rem', color: 'var(--text)',
               }}
             >
               Technologies I&apos;m Passionate About
             </h3>
             <div className="passion-cards">
-              {PASSIONS.map((passion) => (
-                <div key={passion.title} className="passion-card">
-                  <span className="passion-icon">
-                    <PassionIcon
-                      image={passion.image}
-                      alt={passion.alt}
-                      fallbackIcon={passion.fallbackIcon}
-                    />
-                  </span>
-                  <div className="passion-name">{passion.title}</div>
-                  <div className="passion-desc">{passion.description}</div>
-                </div>
-              ))}
+              <div className="passion-card">
+                <span className="passion-icon">
+                  <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=120&q=80" alt="AI" />
+                </span>
+                <div className="passion-name">AI and ML Developer</div>
+                <div className="passion-desc">Building systems that learn, predict, and reason</div>
+              </div>
+              <div className="passion-card">
+                <span className="passion-icon">
+                  <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=120&q=80" alt="Cloud" />
+                </span>
+                <div className="passion-name">Cloud Computing</div>
+                <div className="passion-desc">Scalable, resilient infrastructure at global scale</div>
+              </div>
+              <div className="passion-card">
+                <span className="passion-icon">
+                  <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=120&q=80" alt="Blockchain" />
+                </span>
+                <div className="passion-name">Blockchain</div>
+                <div className="passion-desc">Decentralized trust and transparent systems</div>
+              </div>
+              <div className="passion-card">
+                <span className="passion-icon">
+                  <img src="https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=120&q=80" alt="Robotics" />
+                </span>
+                <div className="passion-name">Robotics and Automation Enthusiast</div>
+                <div className="passion-desc">Systems that work intelligently without intervention</div>
+              </div>
             </div>
           </div>
         </div>

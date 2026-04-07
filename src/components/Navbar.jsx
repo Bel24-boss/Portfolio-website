@@ -57,16 +57,15 @@ function Navbar({ theme, toggleTheme }) {
           <li><a href="#certifications" data-section="certifications">Certifications</a></li>
           <li><a href="#education" data-section="education">Education</a></li>
           <li><a href="#contact" className="nav-cta-btn">Contact</a></li>
-          <li className="theme-toggle-nav">
-            <button type="button" className="theme-toggle" id="themeToggle" onClick={toggleTheme} aria-label="Toggle Theme">
-              <i className={`fas fa-${theme === 'light' ? 'sun' : 'moon'}`} />
-            </button>
-          </li>
         </ul>
-
-        <button type="button" className="hamburger" id="hamburger" onClick={toggleMenu} aria-label="Menu">
-          <i className="fas fa-bars" />
-        </button>
+        <div className="nav-actions">
+          <button type="button" className="theme-toggle" id="themeToggle" onClick={toggleTheme} aria-label="Toggle Theme">
+            <i className={`fas fa-${theme === 'light' ? 'sun' : 'moon'}`} />
+          </button>
+          <button type="button" className="hamburger" id="hamburger" onClick={toggleMenu} aria-label="Menu">
+            <i className="fas fa-bars" />
+          </button>
+        </div>
       </nav>
 
       <div className={`mobile-overlay ${isOpen ? 'open' : ''}`} id="mobileOverlay">
@@ -77,6 +76,9 @@ function Navbar({ theme, toggleTheme }) {
         <a href="#certifications" onClick={toggleMenu}>Certifications</a>
         <a href="#education" onClick={toggleMenu}>Education</a>
         <a href="#contact" className="nav-cta-btn" onClick={toggleMenu}>Contact</a>
+        <button type="button" className="theme-toggle mobile-theme-toggle" onClick={toggleTheme} aria-label="Toggle Theme">
+          <i className={`fas fa-${theme === 'light' ? 'sun' : 'moon'}`} />
+        </button>
       </div>
     </>
   );

@@ -63,16 +63,20 @@ function Education() {
             <div className="timeline-track">
               <div className="edu-item">
                 <div className="edu-dot" />
-                <div className="edu-date">2024 — PRESENT</div>
+                <div className="edu-date">2024 - Present</div>
                 <div className="edu-inst">Midlands State University</div>
                 <div className="edu-degree">BSc Hons Computer Science</div>
-                <div className="edu-detail">Focusing on Object Oriented Programming, Data Structures and Algorithms also Software Engineering principles. Maintaining excellence in both theory and practical application.</div>
+                <div className="edu-detail">
+                  Focused on object-oriented programming, data structures, algorithms, and software
+                  engineering principles. Maintaining excellence in both theory and practical
+                  application.
+                </div>
               </div>
               <div className="edu-item">
                 <div className="edu-dot" />
-                <div className="edu-date">2023 — 2024</div>
+                <div className="edu-date">2023 - 2024</div>
                 <div className="edu-inst">freeCodeCamp Bootcamp</div>
-                <div className="edu-degree">Certified Full-Stack Development Prep – freeCodeCamp Curriculum</div>
+                <div className="edu-degree">Certified Full-Stack Development Prep - freeCodeCamp Curriculum</div>
                 <div className="edu-detail">Full-stack developer training with hands-on project experience.</div>
               </div>
             </div>
@@ -122,7 +126,7 @@ function Education() {
               </div>
 
               <div className="philosophy-card">
-                <span className="quote-mark">“</span>
+                <span className="quote-mark">&quot;</span>
                 <p>
                   Knowledge is not a static pool, but a flowing river. My education is a
                   continuous process of unlearning the inefficient and mastering the

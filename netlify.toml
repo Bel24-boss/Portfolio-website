@@ -4,3 +4,13 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/cv"
+  to = "/assets/cv/Bel_Resume.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/resume"
+  to = "/assets/cv/Bel_Resume.pdf"
+  status = 302

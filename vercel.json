@@ -2,5 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/cv",
+      "destination": "/assets/cv/Bel_Resume.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/resume",
+      "destination": "/assets/cv/Bel_Resume.pdf",
+      "permanent": false
+    }
+  ]
 }

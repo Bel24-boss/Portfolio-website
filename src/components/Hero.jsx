@@ -56,7 +56,7 @@ function Hero() {
           &gt;
           {' '}
           <span id="typed-text-react" />
-          <span className="cursor-blink">█</span>
+          <span className="cursor-blink">|</span>
         </p>
         <p className="hero-tagline">
           Engineering intelligent systems and scalable automation. Specializing in AI & ML,

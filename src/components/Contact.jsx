@@ -2,22 +2,13 @@ import React from 'react';
 
 const SOCIAL_LINKS = [
   {
-    name: 'WhatsApp', icon: 'fab fa-whatsapp', val: '+263 771 692 985', class: 'wa', url: 'https://wa.me/263771692985', available: true,
-  },
-  {
-    name: 'Email', icon: 'fas fa-envelope', val: 'believezhou200@gmail.com', class: 'email', url: 'mailto:believezhou200@gmail.com', available: true,
-  },
-  {
-    name: 'Instagram', icon: 'fab fa-instagram', val: 'believe_zhou01', class: 'ig', url: 'https://instagram.com/believe_zhou01', available: true,
-  },
-  {
-    name: 'Facebook', icon: 'fab fa-facebook-f', val: 'Believe Zhou', class: 'fb', url: 'https://www.facebook.com/believe.zhou.497378', available: true,
-  },
-  {
-    name: 'TikTok', icon: 'fab fa-tiktok', val: '@beltechcypherx9', class: 'tt', url: 'https://www.tiktok.com/@beltechcypherx9?_r=1&_t=ZS-94ySUjG2YiK', available: true,
+    name: 'LinkedIn', icon: 'fab fa-linkedin-in', val: 'Believe Zhou', class: 'li', url: 'https://www.linkedin.com/in/believe-zhou-81748b357', available: true,
   },
   {
     name: 'GitHub', icon: 'fab fa-github', val: 'Bel24-boss', class: 'gh', url: 'https://github.com/Bel24-boss', available: true,
+  },
+  {
+    name: 'WhatsApp', icon: 'fab fa-whatsapp', val: '+263 771 692 985', class: 'wa', url: 'https://wa.me/263771692985', available: true,
   },
 ];
 
@@ -34,7 +25,7 @@ function Contact() {
           <div className="section-rule mx-auto" />
           <p>
             Whether you have a question about my projects, want to collaborate on an AI system,
-            or just want to say hi — I&apos;m all ears.
+            or simply want to say hello, I&apos;m all ears.
           </p>
         </div>
 
