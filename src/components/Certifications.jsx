@@ -94,7 +94,6 @@ function Certifications() {
         <div className="certs-intro reveal mb-5">
           <div className="eyebrow">Credentials</div>
           <h2 className="section-title">
-            PROFESSIONAL
             <span className="grad-amber">CERTIFICATIONS</span>
           </h2>
           <div className="section-rule" />
@@ -128,7 +127,7 @@ function Certifications() {
                   <span key={tag} className="cert-tag">{tag}</span>
                 ))}
               </div>
-              <div className="cert-actions" style={cert.files ? { display: 'flex', flexWrap: 'wrap', gap: '8px' } : undefined}>
+               <div className="cert-actions">
                 {cert.files ? (
                   cert.files.map((f) => (
                     <React.Fragment key={f.label}>
