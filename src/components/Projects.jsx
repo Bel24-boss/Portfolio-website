@@ -61,7 +61,7 @@ const PROJECTS = [
     description: 'An advanced Machine Learning system interpreting MRI and medical scans to detect hidden abnormalities and recommend proven, data-driven treatments for enhanced patient care.',
     tags: ['Machine Learning', 'Healthcare', 'Computer Vision'],
     features: ['Anomaly Detection', 'Pattern Recognition', 'Treatment Recommendations'],
-    github: '#',
+    github: 'https://github.com/Bel24-boss/MODAI-',
     demo: '#',
   },
   {
