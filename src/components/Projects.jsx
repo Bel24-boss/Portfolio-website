@@ -25,7 +25,7 @@ const PROJECTS = [
     description: 'Revolutionary inventory management system for tuckshops and scalable supermarkets. Automatically records sales, updates stock in real-time, and provides accessible remote analytics.',
     tags: ['Inventory', 'Retail', 'Analytics'],
     features: ['Real-time Sales Tracking', 'Automated Stock Updates', 'Remote Analytics', 'Low-stock Notifications'],
-    github: '#',
+    github: 'https://github.com/Bel24-boss/SmartTuck-Inventory-Manager.git',
     demo: '#',
   },
   {
